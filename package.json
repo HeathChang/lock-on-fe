@@ -1,0 +1,32 @@
+{
+  "name": "lock-on",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Lock-On — 행동 분석, 결정을 도와주는 한국어 SaaS",
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "size": "turbo size",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,astro}\"",
+    "prepare": "husky 2> /dev/null || true"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-import": "^2.29.0",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.7",
+    "prettier": "^3.3.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.5"
+  },
+  "packageManager": "pnpm@9.4.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

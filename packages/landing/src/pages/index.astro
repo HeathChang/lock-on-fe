@@ -1,0 +1,71 @@
+---
+// Lock-On 랜딩 — V1 골격.
+// 차별점 4개 카드 + 라이브 데모 + 가격은 sub-goal #10 에서 본격 구현.
+import { colors, typography, spacing } from '@lockon/ui';
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lock-On — 결정을 도와주는 행동 분석</title>
+    <meta
+      name="description"
+      content="히트맵·스크롤·프러스트레이션 시그널을 통계적 신뢰도와 한국어 권고문으로 전달합니다. 5분 안에 설치, 3분 안에 결정."
+    />
+    <meta property="og:title" content="Lock-On — 결정을 도와주는 행동 분석" />
+    <meta property="og:locale" content="ko_KR" />
+  </head>
+  <body
+    style={`
+      font-family: ${typography.fontFamily};
+      color: ${colors.textMain};
+      background: ${colors.bgMain};
+      margin: 0;
+      padding: ${spacing.xl};
+    `}
+  >
+    <main style="max-width: 960px; margin: 0 auto;">
+      <p style={`color: ${colors.attention3}; font-size: ${typography.size.sm}; font-weight: 600; margin-bottom: ${spacing.md};`}>
+        한국 SaaS 운영자를 위한 행동 분석
+      </p>
+      <h1
+        style={`
+          font-size: ${typography.size['3xl']};
+          font-weight: ${typography.weight.bold};
+          line-height: 1.2;
+          margin: 0;
+        `}
+      >
+        Hotjar 는 데이터를 보여준다.<br />
+        Lock-On 은 결정을 도와준다.
+      </h1>
+      <p style={`color: ${colors.textMuted}; margin-top: ${spacing.lg}; font-size: ${typography.size.lg};`}>
+        마우스·스크롤·프러스트레이션 시그널을 <strong>통계적 신뢰도</strong>와 함께
+        <strong> 한국어로</strong> 분석합니다. 5분 만에 설치, 3분 안에 결정.
+      </p>
+
+      <section style={`margin-top: ${spacing.xl};`}>
+        <a
+          href="/signup"
+          style={`
+            display: inline-block;
+            background: ${colors.attention4};
+            color: ${colors.textInverse};
+            padding: ${spacing.md} ${spacing.xl};
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+          `}
+        >
+          5분 만에 시작하기 →
+        </a>
+      </section>
+
+      <footer style={`color: ${colors.textMuted}; margin-top: ${spacing['2xl']}; font-size: ${typography.size.sm};`}>
+        랜딩 본체는 sub-goal #10 에서 구현 (차별점 카드 4개 + 라이브 데모 + 가격 + FAQ).
+      </footer>
+    </main>
+  </body>
+</html>

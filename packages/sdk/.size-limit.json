@@ -1,0 +1,14 @@
+[
+  {
+    "name": "SDK (ESM)",
+    "path": "dist/lockon.mjs",
+    "limit": "15 KB",
+    "gzip": true
+  },
+  {
+    "name": "SDK (IIFE / CDN)",
+    "path": "dist/lockon.iife.js",
+    "limit": "15 KB",
+    "gzip": true
+  }
+]
