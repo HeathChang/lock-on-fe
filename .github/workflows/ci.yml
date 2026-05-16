@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    name: Lint · Typecheck · Test · Build · Size
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build (turbo cache)
+        run: pnpm build
+
+      - name: SDK 번들 크기 검사 (15KB gzip 한계)
+        run: pnpm --filter @lockon/sdk size
+
+  # TODO sub-goal #10 완료 후 활성화 (랜딩 LCP < 1.5s 자동 검증)
+  # lighthouse:
+  #   name: Lighthouse · Landing LCP
+  #   runs-on: ubuntu-latest
+  #   needs: ci
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: pnpm/action-setup@v4
+  #       with:
+  #         version: 9.4.0
+  #     - uses: actions/setup-node@v4
+  #       with:
+  #         node-version: 20
+  #         cache: pnpm
+  #     - run: pnpm install --frozen-lockfile
+  #     - run: pnpm --filter @lockon/landing build
+  #     - uses: treosh/lighthouse-ci-action@v11
+  #       with:
+  #         urls: |
+  #           http://localhost:4321/
+  #         budgetPath: ./.github/lighthouse-budget.json
+  #         uploadArtifacts: true
